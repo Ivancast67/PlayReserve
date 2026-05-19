@@ -1,15 +1,17 @@
 package com.example.playreserve
 
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(
+    onVerCanchasClick: () -> Unit,
+    onCrearReservaClick: () -> Unit,
+    onAdminClick: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -22,7 +24,7 @@ fun HomeScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = { navController.navigate("canchas") },
+            onClick = onVerCanchasClick,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Ver canchas disponibles")
@@ -31,7 +33,7 @@ fun HomeScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(12.dp))
 
         Button(
-            onClick = { navController.navigate("reserva") },
+            onClick = onCrearReservaClick,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Crear reserva")
@@ -40,7 +42,7 @@ fun HomeScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
-            onClick = { navController.navigate("admin") },
+            onClick = onAdminClick,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Panel administrador")

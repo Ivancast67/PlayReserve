@@ -5,50 +5,63 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 
+/**
+ * PANTALLA DE ADMINISTRADOR
+ * Ajustada con Scaffold para evitar que el botón inferior sea tapado por el sistema.
+ */
 @Composable
-fun AdminScreen(navController: NavController) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text("Panel administrador", style = MaterialTheme.typography.headlineMedium)
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("Reservas pendientes: 3")
-                Text("Ingresos del día: C$ 2,700")
-                Text("Ocupación de canchas: 65%")
+fun AdminScreen(
+    onBackClick: () -> Unit
+) {
+    Scaffold(
+        bottomBar = {
+            BottomAppBar(containerColor = MaterialTheme.colorScheme.surface) {
+                TextButton(
+                    onClick = onBackClick,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Cerrar Panel y Volver")
+                }
             }
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = { },
-            modifier = Modifier.fillMaxWidth()
+    ) { paddingInterior ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingInterior)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center
         ) {
-            Text("Gestionar canchas")
-        }
+            Text("Panel administrador", style = MaterialTheme.typography.headlineMedium)
 
-        Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        Button(
-            onClick = { },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Ver reporte diario")
-        }
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Reservas pendientes: 3")
+                    Text("Ingresos del día: C$ 2,700")
+                    Text("Ocupación de canchas: 65%")
+                }
+            }
 
-        Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        TextButton(onClick = { navController.navigate("home") }) {
-            Text("Volver al inicio")
+            Button(
+                onClick = { },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Gestionar canchas")
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Button(
+                onClick = { },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Ver reporte diario")
+            }
         }
     }
 }
